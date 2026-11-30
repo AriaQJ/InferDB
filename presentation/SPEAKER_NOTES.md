@@ -1,6 +1,6 @@
 # Speaker notes
 
-Allow about 10–12 minutes for eleven slides. Suggested speaking sections for a group are slides 1–4 [member A], 5–7 [member B], and 8–11 [member C]. Replace these placeholders with actual presenters and redistribute the sections if the group size differs.
+Allow about 10–12 minutes for eleven slides. One possible split is for Junqi Qu to present slides 1–5 and Haoyu Zheng to present slides 6–11. Both can take questions.
 
 1. **Opening.** Ask the audience to imagine rescoring yesterday's transactions after a model update. State the scope up front. This project tests two classifiers on Fraud, a second dataset on Rice, and one real PostgreSQL comparison.
 2. **Motivation and related work.** SQL translation must represent each preprocessing step. PostgresML lets a SQL function call a deployed model. Both still perform model inference. A prediction table offers a third option when approximation is acceptable.

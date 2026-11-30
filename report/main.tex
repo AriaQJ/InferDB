@@ -4,7 +4,7 @@
 \usepackage{lmodern,microtype,graphicx,booktabs,amsmath,tikz}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
 \title{When Can an Index Stand In for a Model?\\A Reproduction of InferDB}
-\author{Graduate Database Systems Course Project}
+\author{Junqi Qu \and Haoyu Zheng}
 \date{November 2026}
 \begin{document}
 \maketitle
@@ -16,7 +16,7 @@ A database that scores every transaction in a relation must pay for the entire p
 
 Salazar-D\'iaz, Glavic and Rabl propose paying another offline cost after training. They learn which raw features distinguish the pipeline's predictions, partition those features, and materialize one prediction per observed combination \cite{inferdb}. A query then searches for a key. Many inputs can share an entry, including inputs for which the teacher would have predicted different outcomes.
 
-We investigate how much predictive effectiveness survives this compression, where it saves latency under two different workload definitions, and what happens when a key grows wider. Our reproduction covers selected rows of Tables 1--3. We also audit the upstream timers and add a width sweep that measures the cost of missing keys on held-out data. The starting workspace contained no previous course write-up.
+We investigate how much predictive effectiveness survives this compression, where it saves latency under two different workload definitions, and what happens when a key grows wider. Our reproduction covers selected rows of Tables~1--3 in the original study \cite{inferdb}. We also audit the upstream timers and add a width sweep that measures the cost of missing keys on held-out data. A paired warm-call experiment tests how strongly the published single-row timing protocol affects the inferred speedup.
 \section{Related Work}
 SQL pipeline systems expose transformations and model operators to the optimizer. Blue Elephants translates and inspects pipelines in the relational engine \cite{elephants}. Each supported operator needs a relational implementation. MADlib places statistical algorithms close to data through database extensibility \cite{madlib}. PostgresML exposes training and prediction through SQL functions \cite{pgml}. An external runtime can reuse an existing model directly, at the cost of transferring inputs and managing preprocessing outside the engine. InferDB changes what must be executed for every prediction by allowing approximation.
 \clearpage
@@ -24,7 +24,7 @@ SQL pipeline systems expose transformations and model operators to the optimizer
 \subsection{Offline construction}
 Let $g$ denote the complete fitted pipeline. Given training inputs $x_i$, the implementation obtains teacher labels $g(x_i)$. Its encoder fits supervised numerical ranges and categorical groups that distinguish those labels. Fraud uses optimal binning with a monotonicity heuristic. Its target is the teacher's hard classification. Ground truth enters through model training and subsequent held-out evaluation.
 
-For a binary teacher, information value compares the distributions of positive and negative predictions across the cells of a partition. Writing $p_b$ and $q_b$ for the class-conditional masses of cell $b$, a conventional expression is $\sum_b(p_b-q_b)\log(p_b/q_b)$. The implementation smooths the log terms for empty class counts. Bins with similar frequencies in the two classes contribute little. Evaluating all $2^d$ subsets would require exponentially many candidate evaluations. Algorithm 1 sorts individual features by information value, then scans them greedily. Each trial still requires grouped statistics over the training rows. Features with weak individual scores can be overlooked even when jointly predictive.
+For a binary teacher, information value compares the distributions of positive and negative predictions across the cells of a partition. Writing $p_b$ and $q_b$ for the class-conditional masses of cell $b$, a conventional expression is $\sum_b(p_b-q_b)\log(p_b/q_b)$. The implementation smooths the log terms for empty class counts. Bins with similar frequencies in the two classes contribute little. Evaluating all $2^d$ subsets would require exponentially many candidate evaluations. Algorithm~1 in InferDB \cite{inferdb} sorts individual features by information value, then scans them greedily. Each trial still requires grouped statistics over the training rows. Features with weak individual scores can be overlooked even when jointly predictive.
 
 The executable requires a trial score above $1.002$ times the current score, skips zero-IV candidates and orders accepted columns by increasing recorded bin count. Algorithm 1 prints a strict improvement test and a descending final sort. We use the implementation. The ordering determines which prefix survives a miss.
 
@@ -92,8 +92,19 @@ In a new experiment we trained the native XGB configuration on the same split, f
 One and two features give zero misses but macro F1 of .500. Coarse bins collapse minority predictions. Four features produce 48 misses, .899 F1 and 18.5 microseconds including embedding. Eight features produce 22,285 misses, .892 F1 and 37.2 microseconds. At width eight the trie occupies 2.58 MB. Its query averages 4.48 microseconds for a hit and 13.60 for a miss. At width six F1 is .891. Accuracy therefore varies non-monotonically under this ordering. These are single passes and other orders could yield different results. The published Digits results motivate this mechanism. Establishing how often it occurs on MNIST would require measuring that workload.
 \section{Conclusion}
 On Fraud, four selected features captured much of both teachers' predictive effectiveness and saved substantial database inference work. The roughly four-point macro F1 loss and SQL false positives give that gain an operational cost. The standalone speedup depends on how many rows are timed and whether the first calls are included. Different split seeds, cold database buffers and class-sensitive decision rules would test how well these findings generalize.
-\section{Reproducibility and contributions}
-The \href{https://doi.org/10.14778/3659437.3659441}{paper}, \href{https://github.com/hpides/inferdb/tree/1ea71b1142cc82d789687ae413bba1779230a4c2}{source commit}, \href{https://hub.docker.com/r/hpides/inferdb/tags}{dataset and dependency image}, and \href{https://www.tensorflow.org/tutorials/structured_data/imbalanced_data}{Fraud mirror} identify the upstream artifacts. The local course package includes \href{../docs/REPRODUCIBILITY.md}{execution instructions}, \href{../scripts/setup.sh}{setup}, \href{../slurm/postgres.sbatch}{database job}, \href{../results/comparison.csv}{comparisons} and \href{../FINAL_HANDOFF.md}{run locations}. The course work adds the execution harness, private database setup, validation, analyses and figures. Team identities and individual roles were unavailable. The repository README links to the archived evidence and reproducibility guide.
+\section{Team Contributions}
+\noindent\textbf{Junqi Qu (50\%).} Junqi shared responsibility with Haoyu for running the reproduction experiments, analyzing the measurements and writing the report.
+
+\noindent\textbf{Haoyu Zheng (50\%).} Haoyu jointly carried out the experiments with Junqi, interpreted the results and co-wrote the report. The two authors contributed equally across these activities.
+
+\section{Reproducibility}
+The course repository is \url{https://github.com/AriaQJ/InferDB}. It contains the scripts, raw measurements and editable report. The \href{https://github.com/hpides/inferdb/tree/1ea71b1142cc82d789687ae413bba1779230a4c2}{pinned upstream checkout} supplies the original implementation. The \href{https://hub.docker.com/r/hpides/inferdb/tags}{authors' amd64 image} supplies the Fraud and Rice datasets, PostgreSQL and ML libraries. The \href{https://www.tensorflow.org/tutorials/structured_data/imbalanced_data}{independent Fraud mirror} matched the archive checksum.
+
+On a CPU node with uv and Apptainer, start in the repository root. Run \texttt{bash scripts/setup.sh} to fetch the pinned sources, extract both CSVs and install the locked native environment. Submit the standalone, Rice and PostgreSQL jobs sequentially with \texttt{sbatch --wait} using the scripts in \texttt{slurm/}. To regenerate the figures and comparison tables from the archived CSVs, run:
+\begin{verbatim}
+uv run --no-project --python .venv/bin/python python scripts/analyze.py
+\end{verbatim}
+The \href{https://github.com/AriaQJ/InferDB/blob/main/docs/REPRODUCIBILITY.md}{reproduction guide} gives the exact commands, job-ID arguments for fresh runs and the warm and sparsity protocols. The \href{https://github.com/AriaQJ/InferDB/blob/main/results/run_manifest.csv}{run manifest} maps each result to its environment, command and diagnostic log.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
