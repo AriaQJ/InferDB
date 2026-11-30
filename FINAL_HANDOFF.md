@@ -1,6 +1,6 @@
 # InferDB course reproduction
 
-**Status.** The selected standalone benchmarks, PostgreSQL comparison, smoke test, warm sensitivity and width sweep finished with exit code 0. The compiled [seven-page report](report/main.pdf) and [eleven-slide presentation](presentation/slides.pdf) are ready for review. The [editable slide source](presentation/slides.tex), [speaker notes and Q&A](presentation/SPEAKER_NOTES.md), [report source](report/main.tex), and [bibliography](report/references.bib) are included. The archived outputs below document the completed evaluation.
+**Status.** The selected standalone benchmarks, PostgreSQL comparison, smoke test, warm sensitivity and width sweep finished with exit code 0. The [seven-page final report](InferDB-report.pdf) is ready for review. The archived outputs below document the completed evaluation.
 
 ## What was measured
 
@@ -37,7 +37,6 @@ scripts/run.sh XGB runs/standalone/XGB
 sbatch --wait slurm/extension.sbatch
 # Regenerate using the archived run IDs
 uv run --no-project --python .venv/bin/python python scripts/analyze.py
-bash scripts/build.sh
 ```
 
 ## Scope and remaining inputs

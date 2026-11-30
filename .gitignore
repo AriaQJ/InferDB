@@ -12,8 +12,9 @@ __pycache__/
 *.blg
 
 # Keep diagnostic logs under runs/. Ignore transient LaTeX output.
-/report/*.log
-/presentation/*.log
+/report/
+/presentation/
+/slides/
 *.fls
 *.fdb_latexmk
 *.synctex.gz

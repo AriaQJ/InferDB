@@ -47,10 +47,8 @@ assert len(paired)==640 and paired.notna().all().all() and (paired>0).all().all(
 warm_mean = paired.groupby('rep').mean()/1e6
 warm_mean.to_csv(root/'results/warm_blocks_ms.csv')
 print('Warm mean ms',warm_mean.mean().to_dict(),'ratio',warm_mean.pipeline.mean()/warm_mean.indexed.mean())
-for f in ['report/main.pdf','presentation/slides.pdf']:
-    with pymupdf.open(root/f) as doc:
-        print(f,len(doc),'pages')
-        assert all(len(page.get_text())>50 for page in doc)
-        assert (5<=len(doc)<=10) if f.startswith('report') else len(doc)==11
+with pymupdf.open(root/'InferDB-report.pdf') as doc:
+    print('InferDB-report.pdf',len(doc),'pages')
+    assert 5 <= len(doc) <= 10 and all(len(page.get_text())>50 for page in doc)
 print(len(records),'verified result files')
 

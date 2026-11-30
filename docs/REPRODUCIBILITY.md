@@ -45,10 +45,9 @@ To regenerate the tables and four PDF figures from the archived raw files:
 
 ```bash
 uv run --no-project --python .venv/bin/python python scripts/analyze.py
-bash scripts/build.sh
 ```
 
-For a new run set `--standalone runs/container_fraud/<job>`, `--postgres runs/postgres/<job>`, `--rice runs/rice/<job>` and `--sparsity runs/sparsity/<job>` on analyze.py. Verify exit status and iteration IDs before interpreting results. The report and slide text describe the archived experiment; update numerical prose deliberately for new data. LaTeX figure links resolve relative to the report or presentation directory.
+For a new run set `--standalone runs/container_fraud/<job>`, `--postgres runs/postgres/<job>`, `--rice runs/rice/<job>` and `--sparsity runs/sparsity/<job>` on analyze.py. Verify exit status and iteration IDs before interpreting results. The final report describes the archived experiment. Regenerated figures are written to `results/figures/`.
 
 ## Measurement dictionary
 
@@ -61,5 +60,5 @@ For a new run set `--standalone runs/container_fraud/<job>`, `--postgres runs/po
 
 ## Sources and publication
 
-[InferDB paper](https://doi.org/10.14778/3659437.3659441) · [pinned implementation](https://github.com/hpides/inferdb/tree/1ea71b1142cc82d789687ae413bba1779230a4c2) · [authors' data image](https://hub.docker.com/r/hpides/inferdb/tags) · [independent Fraud CSV provenance](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data). The repository README links to the report, slides and per-run evidence.
+[InferDB paper](https://doi.org/10.14778/3659437.3659441) · [pinned implementation](https://github.com/hpides/inferdb/tree/1ea71b1142cc82d789687ae413bba1779230a4c2) · [authors' data image](https://hub.docker.com/r/hpides/inferdb/tags) · [independent Fraud CSV provenance](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data). The repository README links to the final report and per-run evidence.
 

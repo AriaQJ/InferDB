@@ -60,7 +60,8 @@ def save(fig,name):
     fig.tight_layout()
     path=out/'figures'/(name+'.pdf')
     fig.savefig(path,bbox_inches='tight')
-    copyfile(path,Path('report/figures')/path.name)
+    if Path('report/figures').is_dir():
+        copyfile(path,Path('report/figures')/path.name)
     plt.close(fig)
 fig,ax=plt.subplots(figsize=(7,3.0))
 for m,color in [('LGBM',blue),('XGB',green)]:

@@ -2,7 +2,7 @@
 
 Graduate database systems project reproducing selected results from *InferDB: In-Database Machine Learning Inference Using Indexes* (PVLDB 2024). We tested Fraud and Rice with the authors' implementation on HiPerGator and measured how increasing index width changes prediction quality and lookup cost.
 
-**Course deliverables:** [Report (7 pages)](report/main.pdf) · [Presentation (11 slides)](presentation/slides.pdf) · [Speaker notes and Q&A](presentation/SPEAKER_NOTES.md) · [Reproduction commands](docs/REPRODUCIBILITY.md)
+**Course deliverables:** [Final report (7 pages)](InferDB-report.pdf) · [Reproduction commands](docs/REPRODUCIBILITY.md)
 
 ## Results
 
@@ -17,7 +17,7 @@ Five standalone reports reused each fitted teacher. The first ten pipeline calls
 
 ## Review or reproduce
 
-The PDFs, [comparison CSV](results/comparison.csv), [per-run measurements](runs/) and [vector figures](results/figures/) can be reviewed directly on GitHub. To regenerate the tables and figures from the archived measurements on a machine with Python 3.11 and uv, run the following from the repository root:
+The report, [comparison CSV](results/comparison.csv), [per-run measurements](runs/) and [vector figures](results/figures/) can be reviewed directly on GitHub. To regenerate the tables and figures from the archived measurements on a machine with Python 3.11 and uv, run the following from the repository root:
 
 ```bash
 uv venv --python 3.11 .venv
@@ -25,7 +25,7 @@ uv pip install --python .venv/bin/python -r environment/requirements-lock.txt
 uv run --no-project --python .venv/bin/python python scripts/analyze.py
 ```
 
-To rerun training and database benchmarks, follow the [environment setup](environment/SETUP.md) and [experiment guide](docs/REPRODUCIBILITY.md). The setup script retrieves the pinned upstream revision, container image and datasets. The [LaTeX report](report/main.tex) and [Beamer deck](presentation/slides.tex) are editable. The build script uses the HiPerGator TeX Live module.
+To rerun training and database benchmarks, follow the [environment setup](environment/SETUP.md) and [experiment guide](docs/REPRODUCIBILITY.md). The setup script retrieves the pinned upstream revision, container image and datasets.
 
 ## Attribution and scope
 
