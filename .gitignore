@@ -1,0 +1,22 @@
+.venv/
+data/
+checkpoints/
+upstream/
+__pycache__/
+*.aux
+*.out
+*.nav
+*.snm
+*.toc
+*.bbl
+*.blg
+
+# Keep diagnostic logs under runs/. Ignore transient LaTeX output.
+/report/*.log
+/presentation/*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.sif
+*.joblib
+.DS_Store

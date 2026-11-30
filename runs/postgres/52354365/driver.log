@@ -1,0 +1,41 @@
+waiting for server to start.... done
+server started
+INFO:  Python version: 3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0]
+INFO:  Scikit-learn 1.2.2, XGBoost 1.7.5, LightGBM 3.3.5, NumPy 1.26.4
+Training Complete
+85443 Records inserted successfully into creditcard_test table
+199364 Records inserted successfully into creditcard_xgbclassifier_train table
+PGML model artifacts were created
+Training Complete
+85443 Records inserted successfully into creditcard_test table
+199364 Records inserted successfully into creditcard_xgbclassifier_train table
+Costs set
+0it [00:00, ?it/s]5it [00:00, 38.29it/s]9it [00:00, 15.97it/s]12it [00:00, 14.22it/s]14it [00:01, 11.98it/s]16it [00:01, 11.65it/s]18it [00:01, 11.31it/s]20it [00:01, 10.82it/s]22it [00:01, 10.72it/s]24it [00:01, 10.50it/s]26it [00:02,  9.82it/s]28it [00:02, 10.13it/s]30it [00:02, 10.56it/s]30it [00:02, 11.71it/s]
+Greedy Search Complete, index:[4, 10, 14, 17]
+1708 Records inserted successfully into creditcard_xgbclassifier_kv table
+Index representation was created
+waiting for server to shut down.... done
+server stopped
+	Command being timed: "apptainer exec --cleanenv -B ${PROJECT_ROOT}:${PROJECT_ROOT} --pwd ${PROJECT_ROOT} data/images/authors.sif bash scripts/private_pg.sh ${PROJECT_ROOT}/runs/postgres/52354365"
+	User time (seconds): 296.17
+	System time (seconds): 1.56
+	Percent of CPU this job got: 253%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:57.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1113312
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1165
+	Minor (reclaiming a frame) page faults: 1002331
+	Voluntary context switches: 65790
+	Involuntary context switches: 2905
+	Swaps: 0
+	File system inputs: 783584
+	File system outputs: 86744
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

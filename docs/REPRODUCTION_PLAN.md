@@ -1,0 +1,12 @@
+# InferDB reproduction plan • November 22
+The starting directory contained no prior course write-up. Use the existing CPU allocation for the first verified Fraud pair. The suite README targets 80 GiB RAM and 120 GiB disk for all datasets. This allocation has eight CPUs, 32 GiB, no GPU request, and sufficient project space for a selective extraction. A dedicated 10-CPU, 96-GiB job is an alternative for PostgreSQL.
+
+|Priority and target|Executable path under upstream/|Observable|
+|---|---|---|
+|P0, Tables 1–2|bash_scripts/standalone_experiments/standalone_experiments.sh → experiments/standalone/credit_card_new_pipeline.py → src/transpiler.py, Standalone.create_report|Batch-one component times, index construction, model and trie bytes, full-test macro scores|
+|P1, Table 3|bash_scripts/pg_experiments/pg_experiments.sh → experiments/postgres/creditcard/creditcard_pgml.py → PGML and InferDB|Full test relation, preprocessing, score, total stage time and size|
+|P2, Section 7.6|experiments/microbenchmarks/sparsity/sparsity_analysis.py is NYC-specific. Use a separate Fraud prefix-width experiment.|Occupied keys, exact misses, conditional lookup cost, macro F1|
+
+The checkout includes NYC trip duration, PM2.5, Fraud, Hits, Rice and MNIST drivers. Classification uses macro scores in standalone. The regression code logs training targets, exponentiates predictions and evaluates RMSLE. src/encoder.py fits supervised partitions; src/optimizer.py scores combinations; src/inference_trie.py implements recursive fallback. The SQL scripts provide prefix search and helpers. experiments/plots and its LaTeX templates format aggregated output. The wrappers depend on /app and the extracted data. Dockerfile.local is absent from Git and present under /app inside the image. Source drivers cast nonempty strings to bool, so passing the string False directly is unsafe. The paper_models list targets Table 2, which differs from Table 1 for Fraud.
+
+First verify a stratified reduced smoke sample, then two full Fraud models, five index builds per fitted model. Test a private socket-only PG14 server in the image; collect database timings independently. After core validation vary key width on a fixed split. Prepare figures, slides and report before Nov 29. Timing risks include ten-row samples, process scheduling, nested timing intervals and materialized SQL stages. Treat digits as literature context unless evaluated directly.

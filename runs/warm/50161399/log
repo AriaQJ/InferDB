@@ -1,0 +1,28 @@
+Training Complete
+Costs set
+0it [00:00, ?it/s]5it [00:00, 21.44it/s]8it [00:00,  8.78it/s]10it [00:01,  8.38it/s]11it [00:01,  7.97it/s]12it [00:01,  7.29it/s]13it [00:01,  6.89it/s]14it [00:01,  7.27it/s]15it [00:01,  6.95it/s]16it [00:02,  6.45it/s]17it [00:02,  6.55it/s]18it [00:02,  5.34it/s]19it [00:02,  5.23it/s]20it [00:02,  5.26it/s]21it [00:03,  5.44it/s]22it [00:03,  5.53it/s]23it [00:03,  5.24it/s]24it [00:03,  5.41it/s]25it [00:03,  5.68it/s]26it [00:03,  5.44it/s]27it [00:04,  5.37it/s]28it [00:04,  6.16it/s]29it [00:04,  6.07it/s]30it [00:04,  6.21it/s]30it [00:04,  6.58it/s]
+Greedy Search Complete, index:[10, 4, 14, 17]
+index populated
+	Command being timed: "apptainer exec --cleanenv -B ${PROJECT_ROOT}:${PROJECT_ROOT} --pwd ${PROJECT_ROOT} data/images/authors.sif python scripts/warm.py runs/warm/50161399"
+	User time (seconds): 85.11
+	System time (seconds): 4.36
+	Percent of CPU this job got: 258%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:34.61
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 555156
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2146
+	Minor (reclaiming a frame) page faults: 393066
+	Voluntary context switches: 88404
+	Involuntary context switches: 247441
+	Swaps: 0
+	File system inputs: 670992
+	File system outputs: 112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

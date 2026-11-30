@@ -1,0 +1,104 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{tikz,booktabs}
+\usetheme{default}
+\definecolor{ink}{HTML}{173A55}
+\definecolor{jade}{HTML}{00725E}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=jade}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\graphicspath{{../report/figures/}}
+\title{When can an index stand in for a model?}
+\subtitle{Reproducing InferDB on Fraud and Rice}
+\author{Graduate Database Systems Course Project}
+\date{November 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Scoring a relation means paying for every row}
+A database holds 85,443 unseen transactions. A fraud classifier needs scaled inputs before its trees can score them.
+\bigskip
+\begin{itemize}
+\item An external runtime moves data into the model's representation.
+\item SQL translation exposes operators to the optimizer; each operator needs a translation.
+\item PostgresML executes ML through database functions.
+\end{itemize}
+\bigskip
+InferDB asks how much of the fitted pipeline can be captured by a small prediction table.
+\end{frame}
+\begin{frame}{Two ways to score the same transaction}
+\centering\resizebox{.94\linewidth}{!}{\input{../report/figures/paths.tex}}
+\vspace{6mm}
+
+The full pipeline supplies the training predictions for the lower path. At serving time the index needs only the selected raw features and their bin boundaries.
+\end{frame}
+\begin{frame}{Building a four-feature Fraud key}
+\begin{enumerate}
+\item Fit the teacher. Obtain its predictions on the training rows.
+\item Fit supervised bins. Rank features by how differently the two predicted classes occupy their bins.
+\item Add a feature when it improves joint information value by more than 0.2\%.
+\item Group training predictions by the ordered bin tuple. Store one aggregate per occupied key.
+\end{enumerate}
+\bigskip
+An unseen tuple triggers a prefix search. In Python, matching descendant leaves vote. In PostgreSQL the helper averages values for the matching text prefix.
+\end{frame}
+\begin{frame}{What did five repetitions measure?}
+\begin{tabular}{lll}\toprule
+Experiment & Held-out workload & Repeated work\\\midrule
+Fraud, standalone & 85,443 rows & Rebuild index, score test set\\
+Rice, standalone & 7,500 rows & Rebuild index, score test set\\
+Fraud, PostgreSQL & One batch of 85,443 & Time encode and score stages\\\bottomrule
+\end{tabular}
+\bigskip
+
+Standalone latency uses ten individual requests per method in each report. Accuracy uses the entire test partition. Each standalone configuration reuses one fitted teacher.
+\bigskip
+
+Authors' amd64 image on HiPerGator CPU nodes. Fraud uses the upstream 70/30 split; standalone Rice uses 90/10.
+\end{frame}
+\begin{frame}{Fraud trades about four macro-F1 points for lookup}
+\centering\includegraphics[height=.64\textheight]{accuracy.pdf}
+
+All twelve Fraud precision, recall and F1 entries round to Table 2. Rice's index rounds to .94; its teacher rounds to 1.00 versus .99 published.
+\end{frame}
+\begin{frame}{The first ten requests change the standalone mean}
+\centering\includegraphics[height=.65\textheight]{latency.pdf}
+
+Fraud/LGBM averaged 54.19 ms for the pipeline and 0.02325 ms for the index. Building the index took 13.20 s.
+\end{frame}
+\begin{frame}{One database batch ran 33.3 times faster}
+\begin{columns}
+\column{.56\linewidth}\includegraphics[width=\linewidth]{database.pdf}
+\column{.42\linewidth}
+PGML spent 891 ms scaling and 1,446 ms scoring. InferDB spent 58 ms embedding and 12 ms scoring.
+\medskip
+
+Both recalled 110 frauds. False alarms increased from 6 to 27.
+\end{columns}
+\bigskip
+Table 3 reports about 37 times faster. The reproduced PGML scaling stage alone took 12.7 times the published 70 ms.
+\end{frame}
+\begin{frame}{A wider key can make rare cases harder to serve}
+\centering\includegraphics[width=.94\linewidth]{width.pdf}
+
+Four to eight features raised misses from 48 to 22,285 of 85,443. Mean embedding plus lookup increased from 18.5 to 37.2 microseconds. This is a new Fraud experiment.
+\end{frame}
+\begin{frame}{When is the trade worthwhile?}
+\begin{itemize}
+\item A stable teacher and recurring keys let construction cost be spread across predictions.
+\item Very coarse keys can erase a minority class even with perfect key coverage.
+\item Wider keys consume storage and send more requests through fallback. The width sweep gives a mechanism to test on Digits.
+\end{itemize}
+\bigskip
+For a fraud deployment, compare the saved inference time with the cost of the additional false alarms.
+\end{frame}
+\begin{frame}{Sources and reproducibility}
+Salazar-D\'iaz, Glavic and Rabl. \href{https://doi.org/10.14778/3659437.3659441}{InferDB}. PVLDB 17(8), 2024. \href{https://github.com/hpides/inferdb}{Official implementation}.
+\medskip
+
+Sch\"ule et al. \href{https://doi.org/10.48786/EDBT.2023.04}{Blue Elephants Inspecting Pandas}. EDBT 2023. Hellerstein et al. \emph{The MADlib Analytics Library}. PVLDB 2012.
+\medskip
+
+Local artifact: \texttt{FINAL\_HANDOFF.md}, \texttt{results/comparison.csv}, and per-repetition logs under \texttt{runs/}. All course figures derive from archived measurements.
+\end{frame}
+\end{document}

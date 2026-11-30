@@ -1,0 +1,6 @@
+  × No solution found when resolving dependencies:
+  ╰─▶ Because ortools==9.8.3296 depends on pandas>=2.0.0 and you require
+      pandas<2, we can conclude that your requirements and ortools==9.8.3296
+      are incompatible.
+      And because you require ortools==9.8.3296, we can conclude that your
+      requirements are unsatisfiable.

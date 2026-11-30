@@ -1,0 +1,2 @@
+width,columns,keys,trie_bytes,tests,misses,mean_us,hit_us,miss_us,macro_f1
+4,"[4, 10, 14, 17]",1567,27803,85443,48,18.541606181899045,1.941190994788922,15.1898125,0.899106215770245

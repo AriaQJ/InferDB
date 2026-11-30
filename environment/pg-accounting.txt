@@ -1,0 +1,5 @@
+JobID             State    Elapsed     MaxRSS  AllocCPUS     ReqMem 
+------------ ---------- ---------- ---------- ---------- ---------- 
+52354365      COMPLETED   00:01:58                    10        96G 
+52354365.ba+  COMPLETED   00:01:58    818568K         10            
+52354365.ex+  COMPLETED   00:01:58                    10            

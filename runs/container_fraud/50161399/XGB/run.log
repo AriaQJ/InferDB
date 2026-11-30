@@ -1,0 +1,64 @@
+Training Complete
+model inference done
+Costs set
+0it [00:00, ?it/s]5it [00:00, 17.76it/s]7it [00:00,  9.73it/s]9it [00:01,  6.32it/s]10it [00:01,  6.34it/s]11it [00:01,  5.78it/s]12it [00:01,  5.62it/s]13it [00:02,  4.92it/s]14it [00:02,  4.68it/s]15it [00:02,  4.60it/s]16it [00:02,  4.70it/s]17it [00:02,  5.00it/s]18it [00:03,  4.47it/s]19it [00:03,  4.37it/s]20it [00:03,  4.36it/s]21it [00:03,  4.48it/s]22it [00:04,  4.42it/s]23it [00:04,  4.21it/s]24it [00:04,  4.39it/s]25it [00:04,  4.64it/s]26it [00:05,  4.13it/s]27it [00:05,  4.07it/s]28it [00:05,  4.52it/s]29it [00:05,  4.79it/s]30it [00:05,  4.78it/s]30it [00:05,  5.14it/s]
+Greedy Search Complete, index:[4, 10, 14, 17]
+index populated
+0it [00:00, ?it/s]10it [00:00, 34635.05it/s]
+0it [00:00, ?it/s]4825it [00:00, 48241.07it/s]9795it [00:00, 49093.31it/s]14767it [00:00, 49378.06it/s]19705it [00:00, 49244.95it/s]24630it [00:00, 49147.96it/s]29545it [00:00, 48951.98it/s]34441it [00:00, 48901.70it/s]39332it [00:00, 48871.20it/s]44227it [00:00, 48894.90it/s]49126it [00:01, 48921.95it/s]54019it [00:01, 48892.33it/s]58950it [00:01, 49017.51it/s]63852it [00:01, 48953.96it/s]68748it [00:01, 48770.49it/s]73626it [00:01, 48681.14it/s]78495it [00:01, 48508.81it/s]83386it [00:01, 48627.12it/s]85443it [00:01, 48849.85it/s]
+index inference done
+model inference done
+Costs set
+0it [00:00, ?it/s]5it [00:00, 18.23it/s]7it [00:00,  9.88it/s]9it [00:01,  6.44it/s]10it [00:01,  6.44it/s]11it [00:01,  5.56it/s]12it [00:01,  5.45it/s]13it [00:02,  5.11it/s]14it [00:02,  4.81it/s]15it [00:02,  4.71it/s]16it [00:02,  4.78it/s]17it [00:02,  5.05it/s]18it [00:03,  4.52it/s]19it [00:03,  4.38it/s]20it [00:03,  4.37it/s]21it [00:03,  4.47it/s]22it [00:04,  4.46it/s]23it [00:04,  4.28it/s]24it [00:04,  4.22it/s]25it [00:04,  4.52it/s]26it [00:04,  4.28it/s]27it [00:05,  4.19it/s]28it [00:05,  4.62it/s]29it [00:05,  4.86it/s]30it [00:05,  4.82it/s]30it [00:05,  5.18it/s]
+Greedy Search Complete, index:[4, 10, 14, 17]
+index populated
+0it [00:00, ?it/s]10it [00:00, 34295.21it/s]
+0it [00:00, ?it/s]4795it [00:00, 47946.39it/s]9596it [00:00, 47981.61it/s]14395it [00:00, 47929.58it/s]19265it [00:00, 48230.67it/s]24128it [00:00, 48371.29it/s]28987it [00:00, 48443.91it/s]33860it [00:00, 48536.86it/s]38743it [00:00, 48628.93it/s]43606it [00:00, 48529.24it/s]48525it [00:01, 48732.40it/s]53432it [00:01, 48834.59it/s]58316it [00:01, 48754.87it/s]63192it [00:01, 48624.86it/s]68055it [00:01, 48476.56it/s]72903it [00:01, 48420.82it/s]77769it [00:01, 48491.16it/s]82619it [00:01, 48486.48it/s]85443it [00:01, 48475.67it/s]
+index inference done
+model inference done
+Costs set
+0it [00:00, ?it/s]5it [00:00, 17.93it/s]7it [00:00,  9.78it/s]9it [00:01,  6.06it/s]10it [00:01,  6.13it/s]11it [00:01,  5.61it/s]12it [00:01,  5.48it/s]13it [00:02,  5.12it/s]14it [00:02,  4.82it/s]15it [00:02,  4.68it/s]16it [00:02,  4.77it/s]17it [00:02,  5.07it/s]18it [00:03,  4.52it/s]19it [00:03,  4.36it/s]20it [00:03,  4.32it/s]21it [00:03,  4.47it/s]22it [00:04,  4.20it/s]23it [00:04,  4.08it/s]24it [00:04,  4.31it/s]25it [00:04,  4.57it/s]26it [00:05,  4.30it/s]27it [00:05,  4.18it/s]28it [00:05,  4.59it/s]29it [00:05,  4.83it/s]30it [00:05,  4.79it/s]30it [00:05,  5.13it/s]
+Greedy Search Complete, index:[4, 10, 14, 17]
+index populated
+0it [00:00, ?it/s]10it [00:00, 34379.54it/s]
+0it [00:00, ?it/s]4796it [00:00, 47951.70it/s]9592it [00:00, 47893.74it/s]14382it [00:00, 47769.15it/s]19159it [00:00, 47729.78it/s]23932it [00:00, 45883.52it/s]28865it [00:00, 47020.49it/s]33843it [00:00, 47905.07it/s]38766it [00:00, 48319.88it/s]43671it [00:00, 48544.56it/s]48575it [00:01, 48694.71it/s]53543it [00:01, 48993.89it/s]58472it [00:01, 49081.26it/s]63382it [00:01, 49069.15it/s]68316it [00:01, 49148.11it/s]73232it [00:01, 49062.43it/s]78139it [00:01, 48684.43it/s]83009it [00:01, 48268.74it/s]85443it [00:01, 48283.24it/s]
+index inference done
+model inference done
+Costs set
+0it [00:00, ?it/s]5it [00:00, 18.67it/s]7it [00:00, 10.00it/s]9it [00:01,  6.22it/s]10it [00:01,  6.25it/s]11it [00:01,  5.72it/s]12it [00:01,  5.59it/s]13it [00:01,  5.20it/s]14it [00:02,  4.89it/s]15it [00:02,  4.76it/s]16it [00:02,  4.85it/s]17it [00:02,  5.12it/s]18it [00:03,  4.56it/s]19it [00:03,  4.39it/s]20it [00:03,  4.13it/s]21it [00:03,  4.29it/s]22it [00:04,  4.30it/s]23it [00:04,  4.14it/s]24it [00:04,  4.35it/s]25it [00:04,  4.60it/s]26it [00:04,  4.34it/s]27it [00:05,  4.21it/s]28it [00:05,  4.63it/s]29it [00:05,  4.86it/s]30it [00:05,  4.83it/s]30it [00:05,  5.18it/s]
+Greedy Search Complete, index:[4, 10, 14, 17]
+index populated
+0it [00:00, ?it/s]10it [00:00, 34923.43it/s]
+0it [00:00, ?it/s]4870it [00:00, 48692.27it/s]9741it [00:00, 48699.31it/s]14629it [00:00, 48780.13it/s]19508it [00:00, 48681.14it/s]24443it [00:00, 48921.51it/s]29336it [00:00, 48880.87it/s]34225it [00:00, 48877.39it/s]39113it [00:00, 48847.64it/s]43998it [00:00, 48765.90it/s]48875it [00:01, 48566.91it/s]53732it [00:01, 48507.91it/s]58583it [00:01, 48501.02it/s]63471it [00:01, 48612.97it/s]68333it [00:01, 48520.74it/s]73254it [00:01, 48726.59it/s]78213it [00:01, 48984.45it/s]83112it [00:01, 48960.65it/s]85443it [00:01, 48771.01it/s]
+index inference done
+model inference done
+Costs set
+0it [00:00, ?it/s]5it [00:00, 18.52it/s]7it [00:00,  9.26it/s]9it [00:01,  6.29it/s]10it [00:01,  6.35it/s]11it [00:01,  5.78it/s]12it [00:01,  5.64it/s]13it [00:01,  5.23it/s]14it [00:02,  4.92it/s]15it [00:02,  4.77it/s]16it [00:02,  4.83it/s]17it [00:02,  5.13it/s]18it [00:03,  4.56it/s]19it [00:03,  4.15it/s]20it [00:03,  4.20it/s]21it [00:03,  4.35it/s]22it [00:04,  4.34it/s]23it [00:04,  4.17it/s]24it [00:04,  4.34it/s]25it [00:04,  4.58it/s]26it [00:04,  4.32it/s]27it [00:05,  4.18it/s]28it [00:05,  4.60it/s]29it [00:05,  4.84it/s]30it [00:05,  4.80it/s]30it [00:05,  5.17it/s]
+Greedy Search Complete, index:[4, 10, 14, 17]
+index populated
+0it [00:00, ?it/s]10it [00:00, 38060.83it/s]
+0it [00:00, ?it/s]4833it [00:00, 48326.94it/s]9712it [00:00, 48593.83it/s]14632it [00:00, 48867.00it/s]19519it [00:00, 48613.08it/s]24407it [00:00, 48708.36it/s]29347it [00:00, 48939.56it/s]34262it [00:00, 49004.83it/s]39163it [00:00, 48960.79it/s]44098it [00:00, 49079.97it/s]49056it [00:01, 49230.91it/s]53980it [00:01, 49210.24it/s]58902it [00:01, 49037.42it/s]63816it [00:01, 49065.30it/s]68724it [00:01, 49068.16it/s]73631it [00:01, 49013.76it/s]78584it [00:01, 49167.71it/s]83522it [00:01, 49227.98it/s]85443it [00:01, 49044.24it/s]
+index inference done
+	Command being timed: "apptainer exec --cleanenv -B ${PROJECT_ROOT}:${PROJECT_ROOT} --pwd ${PROJECT_ROOT} data/images/authors.sif python scripts/fraud.py XGB ${PROJECT_ROOT}/runs/container_fraud/50161399/XGB"
+	User time (seconds): 676.33
+	System time (seconds): 7.06
+	Percent of CPU this job got: 367%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:06.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 540164
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2107
+	Minor (reclaiming a frame) page faults: 521220
+	Voluntary context switches: 146907
+	Involuntary context switches: 588947
+	Swaps: 0
+	File system inputs: 17464
+	File system outputs: 6688
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

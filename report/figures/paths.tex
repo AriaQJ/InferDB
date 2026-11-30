@@ -1,0 +1,11 @@
+\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner sep=4pt},>=stealth]
+\node[box] (x) at (0,0) {Input};
+\node[box] (p) at (2.7,.7) {Full preprocessing};
+\node[box] (m) at (5.8,.7) {Model};
+\node[box] (e) at (2.7,-.7) {Select features\\and discretize};
+\node[box] (i) at (5.8,-.7) {Index lookup\\or prefix vote};
+\node (y) at (8.7,.7) {Prediction};
+\node (z) at (8.7,-.7) {Approximation};
+\draw[->] (x)--(p);\draw[->] (p)--(m);\draw[->] (m)--(y);
+\draw[->] (x)--(e);\draw[->] (e)--(i);\draw[->] (i)--(z);
+\end{tikzpicture}
