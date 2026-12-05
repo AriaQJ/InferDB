@@ -2,7 +2,7 @@
 
 Graduate database systems project reproducing selected results from *InferDB: In-Database Machine Learning Inference Using Indexes* (PVLDB 2024). We tested Fraud and Rice with the authors' implementation on HiPerGator and measured how increasing index width changes prediction quality and lookup cost.
 
-**Course deliverables:** [Final report (8 pages)](InferDB-report.pdf) · [Reproduction commands](docs/REPRODUCIBILITY.md)
+**Course deliverables:** [Final report (7 pages)](InferDB-report.pdf) · [Reproduction commands](docs/REPRODUCIBILITY.md)
 
 ## Results
 
